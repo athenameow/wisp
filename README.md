@@ -146,6 +146,9 @@ built-in style, so you only need the rules you change. For example, a more opaqu
 
 See [`src/bin/wisp/style.css`](src/bin/wisp/style.css) for every selector.
 
+`~/.config/wisp/theme.css` loads after that, for a theme switcher to swap. It's usually a symlink to the
+switcher's file for the current theme; while it points at nothing, wisp skips it.
+
 ## Privacy
 
 Everything stays on your machine. wisp makes no network connections.

@@ -71,15 +71,20 @@ fn load_css() {
     builtin.load_from_string(include_str!("style.css"));
     gtk::style_context_add_provider_for_display(&display, &builtin, gtk::STYLE_PROVIDER_PRIORITY_USER + 1);
 
-    let custom = wisp::config_dir().join("style.css");
-    if custom.exists() {
-        let provider = gtk::CssProvider::new();
-        provider.load_from_path(&custom);
-        gtk::style_context_add_provider_for_display(
-            &display,
-            &provider,
-            gtk::STYLE_PROVIDER_PRIORITY_USER + 2,
-        );
+    // Your overrides, then a theme layer on top: theme.css is meant to be
+    // swapped by a theme switcher (often a symlink that may dangle, which
+    // `exists` treats as absent).
+    for (name, priority) in [("style.css", 2), ("theme.css", 3)] {
+        let path = wisp::config_dir().join(name);
+        if path.exists() {
+            let provider = gtk::CssProvider::new();
+            provider.load_from_path(&path);
+            gtk::style_context_add_provider_for_display(
+                &display,
+                &provider,
+                gtk::STYLE_PROVIDER_PRIORITY_USER + priority,
+            );
+        }
     }
 }
 

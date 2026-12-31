@@ -1,4 +1,5 @@
-/* wisp built-in style. Override anything in ~/.config/wisp/style.css */
+/* wisp built-in style. Override anything in ~/.config/wisp/style.css;
+   ~/.config/wisp/theme.css loads last, for a theme switcher to swap. */
 
 window.wisp {
   background: none;
